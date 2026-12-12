@@ -1,0 +1,108 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Times New Roman MT", "Times New Roman", Times, Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-champagne: #F5DB83;
+  --color-amber: #DF923F;
+  --color-mauve: #B98DAA;
+  --color-plum: #694A68;
+  --color-aubergine: #39174A;
+  --color-blush: #F4D9DC;
+
+  --color-pearl-ink: #FFF9F5;
+  --color-pearl-body: #EFE0EC;
+  --color-pearl-muted: #D8BED2;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #4b2363;
+    color: var(--color-pearl-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: #4b2363;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-champagne);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+/* Deep plum & aubergine translucent glass letting liquid-pearl silk subtly shine through */
+.glass-plum {
+  background: linear-gradient(
+    142deg,
+    rgba(74, 31, 88, 0.62) 0%,
+    rgba(47, 18, 61, 0.68) 52%,
+    rgba(64, 27, 78, 0.64) 100%
+  );
+  backdrop-filter: blur(22px) saturate(155%);
+  -webkit-backdrop-filter: blur(22px) saturate(155%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 243, 204, 0.34),
+    inset 0 -1px 0 rgba(185, 141, 170, 0.18),
+    inset 0 0 28px rgba(245, 219, 131, 0.06),
+    0 16px 38px -12px rgba(28, 9, 39, 0.56),
+    0 0 24px -8px rgba(245, 219, 131, 0.16);
+}
+
+/* Subtle mauve-aubergine secondary glass surface */
+.glass-mauve {
+  background: linear-gradient(
+    142deg,
+    rgba(105, 55, 114, 0.56) 0%,
+    rgba(68, 30, 82, 0.65) 55%,
+    rgba(88, 43, 98, 0.60) 100%
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(244, 217, 220, 0.36),
+    inset 0 -1px 0 rgba(245, 219, 131, 0.16),
+    inset 0 0 28px rgba(244, 217, 220, 0.08),
+    0 16px 38px -12px rgba(32, 10, 44, 0.52),
+    0 0 24px -8px rgba(244, 217, 220, 0.16);
+}
+
+/* Champagne-reflected aubergine glass surface (no solid orange) */
+.glass-champagne {
+  background: linear-gradient(
+    142deg,
+    rgba(82, 36, 86, 0.60) 0%,
+    rgba(52, 21, 64, 0.68) 54%,
+    rgba(78, 38, 76, 0.62) 100%
+  );
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(245, 219, 131, 0.42),
+    inset 0 -1px 0 rgba(223, 146, 63, 0.18),
+    inset 0 0 32px rgba(245, 219, 131, 0.09),
+    0 16px 40px -12px rgba(30, 9, 40, 0.56),
+    0 0 28px -6px rgba(245, 219, 131, 0.22);
+}

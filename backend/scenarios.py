@@ -1,0 +1,98 @@
+from typing import Any, Dict, List
+
+INITIAL_BUDGET_INR = 1000000  # ₹10,00,000
+INITIAL_CROWD_HYPE = 35       # 35%
+INITIAL_TEAM_ENERGY = 85      # 85%
+TOTAL_DAYS = 15
+
+# Dynamic crisis archetypes (severity & exact rupee/percent impacts are generated dynamically per run)
+CRISIS_ARCHETYPES: List[Dict[str, Any]] = [
+    {
+        "id": "scn-01",
+        "code": "SCN-01",
+        "title": "Main Sponsor Withdraws Commitment",
+        "category": "Funding & Sponsors",
+        "affectedResources": ["Budget (₹)", "Crowd Hype (%)", "Team Energy (%)"],
+        "description": "A headline corporate sponsor froze marketing spend and pulled back promised festival funding.",
+        "baseBudgetHit": -140000,
+        "baseHypeHit": -7,
+        "baseEnergyHit": -5,
+    },
+    {
+        "id": "scn-02",
+        "code": "SCN-02",
+        "title": "Sudden Heavy Rainfall Forecast",
+        "category": "Weather & Campus",
+        "affectedResources": ["Budget (₹)", "Crowd Hype (%)", "Team Energy (%)"],
+        "description": "IMD coastal weather alert warns of heavy rain threatening outdoor robotics arenas and stalls.",
+        "baseBudgetHit": -55000,
+        "baseHypeHit": -6,
+        "baseEnergyHit": -6,
+    },
+    {
+        "id": "scn-03",
+        "code": "SCN-03",
+        "title": "Main Stage Audio & Visual Failure",
+        "category": "Technical & AV",
+        "affectedResources": ["Budget (₹)", "Crowd Hype (%)", "Team Energy (%)"],
+        "description": "Primary line-array amplifier rack and LED controller failed during pre-festival load testing.",
+        "baseBudgetHit": -65000,
+        "baseHypeHit": -8,
+        "baseEnergyHit": -4,
+    },
+    {
+        "id": "scn-04",
+        "code": "SCN-04",
+        "title": "Ticket Registrations Slow Down",
+        "category": "Registrations & Crowd",
+        "affectedResources": ["Crowd Hype (%)", "Budget (₹)"],
+        "description": "Inter-college pass conversions dipped well below daily projections due to overlapping university exams.",
+        "baseBudgetHit": -25000,
+        "baseHypeHit": -9,
+        "baseEnergyHit": -2,
+    },
+    {
+        "id": "scn-05",
+        "code": "SCN-05",
+        "title": "Core Volunteer & Team Burnout",
+        "category": "Team & Staffing",
+        "affectedResources": ["Team Energy (%)", "Budget (₹)"],
+        "description": "Back-to-back late-night logistics shifts caused severe fatigue across hospitality and tech coordinators.",
+        "baseBudgetHit": -15000,
+        "baseHypeHit": -2,
+        "baseEnergyHit": -16,
+    },
+    {
+        "id": "scn-06",
+        "code": "SCN-06",
+        "title": "Registration Server Gateway Crash",
+        "category": "Infrastructure & IT",
+        "affectedResources": ["Crowd Hype (%)", "Team Energy (%)", "Budget (₹)"],
+        "description": "Traffic surge during hackathon release overloaded ticketing servers and stalled payment confirmations.",
+        "baseBudgetHit": -30000,
+        "baseHypeHit": -10,
+        "baseEnergyHit": -6,
+    },
+    {
+        "id": "scn-07",
+        "code": "SCN-07",
+        "title": "Celebrity Keynote Guest Cancellation",
+        "category": "Publicity & Guests",
+        "affectedResources": ["Crowd Hype (%)", "Budget (₹)"],
+        "description": "Scheduled flagship tech speaker cancelled due to an emergency executive summit out of state.",
+        "baseBudgetHit": -20000,
+        "baseHypeHit": -12,
+        "baseEnergyHit": -4,
+    },
+    {
+        "id": "scn-08",
+        "code": "SCN-08",
+        "title": "Vendor & Stage Fabrication Price Hike",
+        "category": "Vendors & Logistics",
+        "affectedResources": ["Budget (₹)", "Team Energy (%)"],
+        "description": "Stall truss and catering contractors revised quotes sharply upward citing urgent delivery deadlines.",
+        "baseBudgetHit": -75000,
+        "baseHypeHit": -1,
+        "baseEnergyHit": -4,
+    },
+]
